@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Adeel Azam, PhD | Medical AI Scientist</title>
+<meta name="description" content="Muhammad Adeel Azam, PhD. Medical AI scientist working on computer vision and clinical machine learning: endoscopy, laser speckle imaging, transplantation and computational pathology.">
+<meta property="og:title" content="Muhammad Adeel Azam, PhD | Medical AI Scientist">
+<meta property="og:description" content="Projects, publications and demos in medical imaging AI.">
+<meta property="og:image" content="assets/profile.jpg">
+<style>
+  :root{
+    --navy:#1F3864; --blue:#2E75B6; --blue-soft:#e8f0f9; --ink:#1d2433; --muted:#5b6475;
+    --bg:#f6f7fa; --card:#ffffff; --line:#e3e7ee; --radius:14px;
+    --shadow:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.6;font-size:16.5px}
+  a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .skip{position:absolute;left:-999px} .skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:99}
+
+  /* nav */
+  header.nav{position:sticky;top:0;z-index:20;background:rgba(246,247,250,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-weight:700;color:var(--navy);letter-spacing:.2px}
+  .nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+  .nav ul a{color:var(--muted);font-size:15px;font-weight:500} .nav ul a:hover{color:var(--navy);text-decoration:none}
+  @media (max-width:760px){.nav ul{gap:14px}.nav ul li.hide-sm{display:none}}
+
+  /* hero */
+  .hero{padding:64px 0 40px}
+  .hero .wrap{display:grid;grid-template-columns:180px 1fr;gap:40px;align-items:center}
+  .avatar{width:180px;height:180px;border-radius:50%;object-fit:cover;background:var(--blue-soft);border:4px solid #fff;box-shadow:var(--shadow)}
+  .avatar-fallback{display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:700;color:var(--navy)}
+  h1{font-size:40px;line-height:1.15;margin:0 0 6px;color:var(--navy)}
+  .role{font-size:19px;color:var(--blue);margin:0 0 14px;font-weight:500}
+  .lead{color:var(--muted);max-width:640px;margin:0 0 20px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;border:1px solid var(--line);
+       background:#fff;color:var(--navy);font-weight:600;font-size:14.5px}
+  .btn:hover{border-color:var(--blue);text-decoration:none}
+  .btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)} .btn.primary:hover{background:#162a4c}
+  .btn svg{width:16px;height:16px;fill:currentColor}
+  @media (max-width:700px){.hero .wrap{grid-template-columns:1fr;text-align:left}.avatar{width:120px;height:120px}h1{font-size:31px}}
+
+  /* sections */
+  section{padding:44px 0}
+  h2{font-size:26px;color:var(--navy);margin:0 0 6px}
+  .sub{color:var(--muted);margin:0 0 24px}
+
+  /* highlights */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .stat b{display:block;font-size:22px;color:var(--navy)} .stat span{color:var(--muted);font-size:14px}
+  @media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  /* filters */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+  .chip{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 13px;font-size:14px;cursor:pointer;font-weight:500}
+  .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+
+  /* project cards */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  @media (max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .card.featured{grid-column:1/-1;flex-direction:row}
+  .card.featured .media{background:#1d2250;flex:0 0 48%;aspect-ratio:auto;min-height:300px}
+  @media (max-width:820px){.card.featured{flex-direction:column}.card.featured .media{min-height:0;aspect-ratio:3/2;flex:none}}
+  .media{position:relative;aspect-ratio:16/9;background:#0f1b2e;cursor:pointer;overflow:hidden}
+  .media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+  .media:hover img{transform:scale(1.02)}
+  .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#cfe0f3;text-align:center;padding:18px;
+      background:radial-gradient(120% 120% at 0% 0%,#2E75B6 0%,#1F3864 55%,#101d33 100%)}
+  .ph strong{font-size:20px;color:#fff;letter-spacing:.2px} .ph small{opacity:.8;margin-top:4px;font-size:13px}
+  .play{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.6);color:#fff;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center}
+  .count{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:4px 10px;font-size:12.5px}
+  .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .meta{font-size:13.5px;color:var(--muted);font-weight:500}
+  .card h3{margin:0;font-size:19px;color:var(--navy);line-height:1.3}
+  .card p{margin:0;color:#3b4456;font-size:15.5px}
+  .metrics{display:flex;flex-wrap:wrap;gap:6px}
+  .metric{background:var(--blue-soft);color:var(--navy);border-radius:8px;padding:3px 9px;font-size:13px;font-weight:600}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-size:12.5px}
+  .links{display:flex;flex-wrap:wrap;gap:14px;margin-top:auto;padding-top:4px;font-size:14.5px;font-weight:600}
+  .note{font-size:13px;color:var(--muted);font-style:italic}
+
+  /* publications */
+  .pubs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;display:grid;grid-template-columns:64px 1fr;gap:12px}
+  .pub .yr{font-weight:700;color:var(--blue)}
+  .pub .t{font-weight:600;color:var(--ink)} .pub .a{color:var(--muted);font-size:14.5px} .pub .v{font-size:14.5px}
+  .pub .me{font-weight:700;color:var(--ink)}
+  @media (max-width:600px){.pub{grid-template-columns:1fr;gap:2px}}
+
+  /* timeline */
+  .tl{border-left:2px solid var(--line);margin-left:6px;padding-left:22px;display:flex;flex-direction:column;gap:20px}
+  .tl-item{position:relative}
+  .tl-item::before{content:"";position:absolute;left:-29px;top:7px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+  .tl-item .when{font-size:14px;color:var(--muted);font-weight:600}
+  .tl-item .what{font-weight:700;color:var(--navy)} .tl-item .where{color:var(--ink)} .tl-item .desc{color:var(--muted);font-size:15px}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:28px} @media (max-width:820px){.two{grid-template-columns:1fr}}
+  .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+  .list li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:15px}
+  .list b{color:var(--navy)} .news-list{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media (max-width:700px){.news-list{grid-template-columns:1fr}}
+  .list .d{color:var(--muted);font-size:13.5px;font-weight:600;display:block}
+
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:14px} @media (max-width:820px){.skills{grid-template-columns:1fr}}
+  .skill{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .skill h4{margin:0 0 6px;color:var(--navy);font-size:15.5px} .skill p{margin:0;color:var(--muted);font-size:14.5px}
+
+
+  /* project page */
+  #project-page{padding:28px 0 60px}
+  .back{display:inline-flex;gap:6px;align-items:center;font-weight:600;font-size:15px;margin-bottom:18px}
+  .pp-head{margin-bottom:24px}
+  .pp-head h1{font-size:34px;margin:6px 0 10px}
+  @media (max-width:600px){.pp-head h1{font-size:26px}}
+  .pp-hero{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:0 0 26px;display:flex;justify-content:center;max-height:560px}
+  .pp-hero video,.pp-hero img{max-width:100%;max-height:560px;display:block;object-fit:contain}
+  .pp-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:34px}
+  @media (max-width:900px){.pp-grid{grid-template-columns:1fr}}
+  .pp-body h2{font-size:21px;margin:26px 0 10px} .pp-body h2:first-child{margin-top:0}
+  .pp-body p{margin:0 0 12px;color:#3b4456}
+  .pp-body ul{margin:0;padding-left:20px;color:#3b4456} .pp-body li{margin-bottom:8px}
+  .pp-side .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+  .pp-side h3{margin:0 0 10px;font-size:15px;color:var(--navy);text-transform:uppercase;letter-spacing:.5px}
+  .pp-side .links{flex-direction:column;gap:8px;padding:0}
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:8px}
+  @media (max-width:700px){.gallery{grid-template-columns:1fr}}
+  .gallery figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .gallery img,.gallery video{width:100%;display:block;background:#fff;cursor:zoom-in;max-height:360px;object-fit:contain}
+  .gallery video{cursor:default}
+  .gallery figure.wide{grid-column:1/-1}
+  .gallery figure.wide img,.gallery figure.wide video{max-height:none}
+  .gallery figcaption{padding:8px 12px;font-size:13.5px;color:var(--muted)}
+  .pp-nav{display:flex;justify-content:space-between;gap:12px;margin-top:40px;border-top:1px solid var(--line);padding-top:18px;font-weight:600}
+  .card h3 a{color:inherit} .card h3 a:hover{color:var(--blue);text-decoration:none}
+  .more{font-weight:700}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;background:rgba(8,14,26,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+  .lb.open{display:flex}
+  .lb-inner{max-width:1100px;width:100%;color:#fff}
+  .lb-stage{background:#fff;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;max-height:76vh}
+  .lb-stage img,.lb-stage video{max-width:100%;max-height:76vh;display:block}
+  .lb-stage iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+  .lb-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;font-size:14.5px}
+  .lb button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600}
+  .lb button:hover{background:rgba(255,255,255,.22)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- =====================================================================
+     EDIT YOUR CONTENT HERE
+     Everything on the page is built from the SITE object below.
+     - Images/videos go in the assets/ folder; refer to them as "assets/...".
+     - If a file is missing, a blue placeholder tile is shown instead.
+     - Media types: {type:"image", src, caption}
+                    {type:"video", src, poster, caption}   (mp4, keep < 50 MB)
+                    {type:"youtube", id:"VIDEO_ID", caption} (for long videos)
+     ===================================================================== -->
+<script>
+const SITE = {
+  name: "Muhammad Adeel Azam, PhD",
+  role: "Medical AI Scientist | Computer Vision and Clinical Machine Learning",
+  intro: "I build machine learning and computer vision methods for clinical imaging and take them from raw data to tools that clinicians can use. My work covers real-time cancer detection in endoscopy, fluorescence lifetime imaging for surgical guidance, laser speckle imaging for donor kidney assessment, and computational pathology. Currently a postdoctoral researcher at Erasmus MC, Rotterdam.",
+  photo: "assets/profile.jpg",
+  links: {
+    cv: "assets/Muhammad_Adeel_Azam_CV.pdf",
+    email: "adeelazam70@gmail.com",
+    scholar: "https://scholar.google.com/citations?user=hfESenwAAAAJ&hl=en",
+    linkedin: "https://www.linkedin.com/in/muhammad-adeel-azam-phd-698365276",
+    github: "https://github.com/madeelazam",
+    scopus: "https://www.scopus.com/authid/detail.uri?authorId=57217521589"
+  },
+  // Filter buttons shown above the projects (each must match a project tag)
+  filters: ["Endoscopy", "Transplantation", "Surgical guidance", "Pathology", "Real-time", "Deployment"],
+
+  highlights: [
+    { value: "28", label: "peer-reviewed publications" },
+    { value: "3 countries", label: "Netherlands, USA, Italy" },
+    { value: "3 hospitals", label: "multicentre model validation" },
+    { value: "2 tools", label: "in clinical testing or research use" }
+  ],
+
+  projects: [
+    {
+      title: "PerfuseAI: donor kidney viability prediction during machine perfusion",
+      slug: "perfuseai",
+      featured: true,
+      where: "Erasmus MC, Rotterdam", when: "2025 – 2026",
+      tags: ["Transplantation", "Radiomics", "Multimodal", "Deployment"],
+      summary: "Donor kidneys are accepted or declined without objective, real-time criteria. PerfuseAI predicts delayed graft function from laser speckle contrast imaging (LSCI) video and routine perfusion data recorded during normothermic machine perfusion, before the kidney is transplanted. I led the computational work: from raw multi-gigabyte LSCI video to 59 radiomic features, imaging and perfusion classifiers, probability fusion, and an offline application for the transplant research team.",
+      cover: "assets/perfuseai/perfuseai-cover.jpg", coverFit: "cover",
+      metrics: ["33 transplanted kidneys", "Multimodal AUC 0.97", "7/7 held-out correct", "Offline Streamlit app"],
+      media: [
+        { type: "image", src: "assets/perfuseai/perfuseai-app-2.png", caption: "PerfuseAI application: prediction from the imaging, clinical and multimodal models, with each kidney's features compared with the development cohort" },
+        { type: "image", src: "assets/perfuseai/perfuseai-app-1.png", wide: true, caption: "PerfuseAI application: LSCI feature maps of one frame (intensity, gradients, texture, local binary patterns, shape), top-ranked features and the imaging model's prediction over the recording" },
+        { type: "image", src: "assets/perfuseai/perfuseai-slide-1.jpg", wide: true, caption: "Predicting delayed graft function before transplantation, from laser speckle imaging and clinical perfusion data during normothermic machine perfusion" },
+        { type: "image", src: "assets/perfuseai/perfuseai-slide-2.jpg", wide: true, caption: "Clinical need: the kidney waiting list in the Netherlands in 2023 (Eurotransplant and NTS figures)" },
+        { type: "image", src: "assets/perfuseai/perfuseai-slide-3.jpg", wide: true, caption: "Approach: normothermic machine perfusion keeps the kidney working as in the body, and LSCI gives a non-invasive, real-time map of tissue perfusion" },
+        { type: "image", src: "assets/perfuseai/perfuseai-slide-4.jpg", wide: true, caption: "Cross-validated ROC curves of the imaging, clinical and multimodal models" },
+        { type: "image", src: "assets/perfuseai/perfuseai-slide-5.jpg", wide: true, caption: "Key finding: fusing imaging and perfusion data outperformed each model alone" }
+      ],
+      details: {
+        overview: [
+          "Donor kidney viability assessment varies considerably between transplant centres, and many donor kidneys are not used, partly because there are no objective, real-time criteria for their quality. Normothermic machine perfusion (NMP) keeps the kidney warm and oxygenated so that it works as in the body, which allows its function to be assessed before transplantation.",
+          "PerfuseAI combines laser speckle contrast imaging (LSCI) of the perfused kidney with routine perfusion measurements to predict delayed graft function (DGF), and tests whether imaging adds value beyond global perfusion metrics."
+        ],
+        sections: [
+          { title: "Approach", items: [
+            "Three minutes of LSCI video were recorded at 105 minutes of NMP.",
+            "Imaging model: the kidney is masked in each frame and 59 radiomic features are extracted per frame (intensity, gradient, GLCM texture, local binary patterns and shape of the perfused region); a Naive Bayes classifier gives a DGF probability per frame and per kidney.",
+            "Perfusion model: a Naive Bayes classifier on three previously identified metrics, venous PO₂ at 60 minutes, urinary phosphate at 120 minutes and total urine production over 0–120 minutes.",
+            "Multimodal model: the average of the two predicted probabilities, with a 50% decision threshold."
+          ]},
+          { title: "Data", items: [
+            "33 kidneys that were subsequently transplanted: 15 with immediate graft function (IGF) and 18 with delayed graft function.",
+            "26 kidneys for development with cross-validation and 7 held out as an independent test set."
+          ]},
+          { title: "Results", items: [
+            "Cross-validated AUC of 0.86 ± 0.05 for the imaging model, 0.83 ± 0.07 for the perfusion model and 0.97 ± 0.06 (95% CI 0.87–1.00) for the multimodal model.",
+            "Balanced accuracy of 0.77, 0.65 and 0.92; the multimodal model classified 24 of 26 development kidneys correctly.",
+            "The multimodal model correctly classified all seven held-out kidneys.",
+            "LSCI during NMP could complement physiological and biochemical measurements for real-time, non-invasive assessment; validation in larger cohorts is needed."
+          ]},
+          { title: "The PerfuseAI application", items: [
+            "Streamlit application and command-line batch tool that run offline on hospital computers and read multi-part, multi-gigabyte LSCI recordings directly.",
+            "The user chooses the imaging, clinical or multimodal model, enters the perfusion parameters and optionally provides the kidney outline used in training; otherwise the kidney is segmented automatically.",
+            "The output shows feature maps of a representative frame, the six top-ranked features against the IGF and DGF development kidneys, the imaging model's prediction over time, and the prediction of each model, with JSON and CSV export.",
+            "Pinned software environments and a validation check that reproduces the training results feature by feature."
+          ]},
+          { title: "Team", items: [
+            "Computational AI study lead: Muhammad Adeel Azam.",
+            "Surgery lead: Robert Minnee (Erasmus MC Transplant Institute).",
+            "Pathology: Marian Clahsen-van Groningen, Agni Papamanoli.",
+            "AI and bioinformatics: Andrew Stubbs, Farhan Akram.",
+            "Technology transfer: Jelle Eikelhof."
+          ]}
+        ],
+        references: []
+      },
+      links: [],
+      note: "Multimodal Quality Assessment of Donor Kidneys During Normothermic Machine Perfusion Using Laser Speckle Contrast Imaging and Perfusion Biomarkers. Azam MA, Papamanoli A, Christoferi I, Fang R, Slagter J, Clahsen-van Groningen MC, Minnee RC, Stubbs A, Akram F. Erasmus MC, Rotterdam."
+    },
+    {
+      title: "Spatial transcriptomics in pathology foundation-model embeddings",
+      slug: "spatial-transcriptomics",
+      coverVideo: "assets/pathology/umap-uni-card.mp4",
+      where: "Erasmus MC, Rotterdam", when: "2025 – 2026",
+      tags: ["Pathology", "Spatial omics", "Foundation models", "Benchmark"],
+      summary: "Do pathology foundation models capture more molecular information from colorectal cancer H&E than general-purpose vision models? A pre-specified benchmark on Visium HD and Xenium data predicted 1,000 genes from H&E tiles in held-out patients: pathology models outperformed general models in every patient, assay and external test, and Virchow ranked first throughout.",
+      metrics: ["8 encoders compared", "+0.186 for pathology models", "99.7% of 998 genes", "Visium HD + Xenium"],
+      media: [
+        { type: "video", src: "assets/pathology/umap-uni.mp4", poster: "assets/pathology/umap-uni-poster.jpg", loop: true, caption: "Rotating 3D UMAP of UNI tile embeddings (Macenko-normalised), coloured by section and assay" },
+        { type: "video", src: "assets/pathology/umap-all.mp4", poster: "assets/pathology/umap-all-poster.jpg", loop: true, wide: true, caption: "3D UMAPs of tile embeddings from all eight encoders, coloured by section and assay: pathology foundation models (red titles) form distinct clusters, while general-purpose models (blue) and untrained controls (grey) give more mixed clouds" },
+        { type: "image", src: "assets/pathology/spatial-cover.jpg", wide: true, caption: "H&E section of a colorectal cancer and the spatial expression of KRT23 measured with Visium HD, at tile level" },
+        { type: "image", src: "assets/pathology/spatial-figure1.jpg", wide: true, caption: "Study design: (A) patients, sections and their roles; (B) same-section H&E tiles and molecular targets; (C) encoders and per-gene ridge prediction in the held-out patient; (D) leave-one-patient-out folds with a protocol frozen before embedding; (E) validation on same-patient Xenium and external sections" }
+      ],
+      details: {
+        overview: [
+          "Pathology foundation models are assumed to encode biologically relevant information, but this has rarely been tested against spatially matched molecular data with patient-level separation of training and test data.",
+          "This proof-of-concept benchmark asks whether frozen pathology foundation-model embeddings of colorectal cancer H&E carry more spatial gene-expression information than general-purpose vision models, using the same tiles, genes and protocol for every encoder."
+        ],
+        sections: [
+          { title: "Data", items: [
+            "Discovery: five Visium HD sections from four colorectal cancer patients (three tumour, two normal adjacent tissue), used for training and all tuning.",
+            "Validation: same-patient Xenium serial sections, one external Visium HD section from an independent donor (EXT1, tested once) and one exploratory Xenium immune-panel section (EXT2)."
+          ]},
+          { title: "Approach", items: [
+            "Identical 112-µm H&E tiles (224 × 224 px, as scanned and after Macenko stain normalisation) were embedded with three pathology foundation models (Phikon-v2, UNI, Virchow), three general-purpose models (ResNet18, ViT-B/16, DINOv2-L) and two untrained controls (random-weight ViT-B/16 and colour/texture features).",
+            "Embeddings were reduced to 256 principal components, and ridge regression predicted 1,000 highly variable genes in leave-one-patient-out folds.",
+            "Primary metric: median Pearson r divided by the split-half noise ceiling, per gene, in the held-out patient. Genes, tiles, folds, models, metrics and tests were fixed before any embedding was computed."
+          ]},
+          { title: "Results", items: [
+            "Pathology models exceeded general models by 0.186 (95% spatial-block bootstrap CI 0.176 to 0.193), with a positive difference in every held-out patient; Virchow ranked first in every setting (Kendall's W = 0.97).",
+            "The difference persisted within expression-defined tissue compartments (0.212 to 0.253), on same-patient Xenium (0.147), in the single-run external test (EXT1, 0.200) and on EXT2 (0.168), and changed by at most 0.019 after stain normalisation.",
+            "Performance losses on a new assay or laboratory did not differ between model groups.",
+            "Of 998 genes, 99.7% were predicted better by pathology models, and none was predicted well only by general models."
+          ]},
+          { title: "Conclusion", items: [
+            "Frozen pathology foundation-model embeddings carried more expression-related information than general-purpose embeddings, beyond tissue composition and across assays.",
+            "With four discovery patients and one external patient, this is a consistent within-cohort effect, not a population estimate."
+          ]}
+        ],
+        references: [
+          { label: "Virchow (Paige)", url: "https://huggingface.co/paige-ai/Virchow" },
+          { label: "UNI (Mahmood Lab)", url: "https://huggingface.co/MahmoodLab/UNI" },
+          { label: "Phikon-v2 (Owkin)", url: "https://huggingface.co/owkin/phikon-v2" }
+        ]
+      },
+      links: [],
+      note: "Spatial transcriptomic information in pathology foundation-model embeddings: a proof-of-concept benchmark in colorectal cancer."
+    },
+    {
+      title: "Fluorescence lifetime imaging for tumour margins",
+      slug: "flim-margins",
+      where: "UC Davis, USA", when: "2024 – 2025",
+      tags: ["Surgical guidance", "FLIm", "Explainable AI", "Classification"],
+      summary: "Label-free fluorescence lifetime imaging (FLIm) measures the tissue's own fluorescence during head and neck cancer surgery. A data-centric machine learning pipeline finds and removes unreliable training labels, then classifies each FLIm point as cancer or healthy and explains its decisions with SHAP, reaching a region-level AUC of 0.94 in 92 patients.",
+      cover: "assets/flim/flim-cover.jpg",
+      metrics: ["92 patients", "Region-level AUC 0.94", "21.5% label issues found", "SHAP explanations"],
+      media: [
+        { type: "video", src: "assets/flim/flim-scan.mp4", poster: "assets/flim/flim-scan-poster.jpg", loop: true, caption: "FLIm fibre probe scanning tissue during transoral robotic surgery" },
+        { type: "image", src: "assets/flim/flim-slide-1.jpg", wide: true, caption: "Project overview: FLIm point predictions overlaid on the surgical field, with the tumour region outlined" },
+        { type: "image", src: "assets/flim/flim-slide-2.jpg", wide: true, caption: "Workflow: FLIm acquisition during transoral robotic surgery, raw waveforms in four channels, FLIm features, machine learning model and point-level prediction map; some points are misclassified" },
+        { type: "image", src: "assets/flim/flim-slide-3.jpg", wide: true, caption: "Sources of label issues (reflection, blur, beam occlusion, diffused beam) compared with clean acquisitions" },
+        { type: "image", src: "assets/flim/flim-slide-4.jpg", wide: true, caption: "Interpretability pipeline: XGBoost, data-centric learning of label issues, prediction categories (TP, TN, FP, FN), contributing prediction paths, class probabilities and SHAP analysis on 42 FLIm features" },
+        { type: "image", src: "assets/flim/flim-slide-5.jpg", wide: true, caption: "Data-centric analysis: 21.52% of points flagged as label issues, 19.1% of healthy and 27.0% of cancer points" },
+        { type: "image", src: "assets/flim/flim-slide-6.jpg", wide: true, caption: "Point-level prediction maps for one patient, AUC 0.79 before and 0.91 after data-centric cleaning, and SHAP summary of the most influential FLIm features" }
+      ],
+      details: {
+        overview: [
+          "In head and neck cancer surgery, the surgeon must remove the whole tumour while sparing healthy structures. Tumour margins are hard to see during the operation, and residual cancer at the margin worsens outcomes.",
+          "Fluorescence lifetime imaging (FLIm) reads the natural fluorescence of collagen, NADH and FAD in tissue, with no contrast agent. This project used a data-centric AI approach to make FLIm-based cancer classification more reliable and explainable: it identifies training points whose labels are likely wrong, removes them from training, and explains each prediction."
+        ],
+        sections: [
+          { title: "FLIm acquisition", items: [
+            "A 355 nm laser excites the tissue through a fibre probe, and the emission is recorded in spectral bands for collagen (390 nm), NADH (470 nm) and FAD (542 nm).",
+            "An aiming beam maps each measurement onto the white-light surgical video; a scan of about 45 seconds gives roughly 5,400 points per surgical field.",
+            "Scans were acquired during transoral robotic surgery (da Vinci SP) for oropharyngeal tumours and with a hand-held probe for the oral cavity."
+          ]},
+          { title: "Data", items: [
+            "92 patients with squamous cell carcinoma of the oral tongue (41), palatine tonsil (27) and base of tongue (24).",
+            "Point labels (cancer, healthy, dysplasia, lymphoid tissue) were derived from H&E histopathology annotated by a pathologist and registered to the in-vivo scan."
+          ]},
+          { title: "Data-centric method", items: [
+            "Confident learning with leave-one-patient-out predictions estimated how likely each label was to be wrong.",
+            "21.52% of points were flagged as low-confidence (19% of healthy and 27% of cancer points); they were removed from training only, never from the test sets. Many came from reflections, blur, beam occlusion or a diffused beam, or lay at tumour boundaries.",
+            "An XGBoost classifier was trained on lifetime, intensity-ratio and Laguerre features from three channels and evaluated with leave-one-patient-out cross-validation.",
+            "SHAP analysis and prediction paths showed which FLIm features drove each prediction."
+          ]},
+          { title: "Results", items: [
+            "Overall AUC of 0.89 at point level and 0.94 at region level (sensitivity 0.91, specificity 0.85), compared with 0.85 for an anatomy-agnostic model and 0.86 for anatomy-specific models.",
+            "Region-level AUC by site: palatine tonsil 0.96, oral tongue 0.93, base of tongue 0.84.",
+            "Predictions near tumour margins were linked to NADH- and FAD-related features."
+          ]}
+        ],
+        references: []
+      },
+      links: [{ label: "Research Square preprint 2025", url: "https://doi.org/10.21203/rs.3.rs-6673642/v1" }]
+    },
+    {
+      title: "Stereo 3D reconstruction from endoscopy",
+      slug: "stereo-3d",
+      where: "UC Davis, USA", when: "2024 – 2025",
+      tags: ["Surgical guidance", "3D vision", "Deep learning"],
+      summary: "Supervised deep learning pipeline that turns stereo endoscopy video into depth maps and 3D surfaces for intraoperative guidance. The StereoBase model (OpenStereo) was trained on the public Hamlyn laparoscopic dataset and tested on the SERV-CT benchmark and on private stereo endoscopic laryngeal recordings from Sacramento Medical Center.",
+      metrics: ["Trained on Hamlyn", "Tested on SERV-CT", "Tested on clinical laryngeal video", "StereoBase (OpenStereo)"],
+      media: [
+        { type: "video", src: "assets/stereo-3d/sacramento-3d.mp4", poster: "assets/stereo-3d/sacramento-3d-poster.jpg", loop: true, wide: true, caption: "Clinical stereo endoscopic laryngeal image and its 3D reconstruction (Sacramento Medical Center)" },
+        { type: "video", src: "assets/stereo-3d/servct-3d.mp4", poster: "assets/stereo-3d/servct-3d-poster.jpg", loop: true, wide: true, caption: "SERV-CT test image and its 3D reconstruction" },
+        { type: "image", src: "assets/stereo-3d/pipeline.png", wide: true, caption: "Pipeline: calibration, rectification, disparity estimation, depth, 3D surface" }
+      ],
+      details: {
+        overview: [
+          "Surgeons see the operating field through a stereo endoscope as two flat video streams. Recovering the 3D shape of the tissue from these images can support intraoperative guidance, measurement and registration with preoperative imaging.",
+          "This project built a supervised deep learning pipeline that converts stereo endoscopy images into depth maps and 3D surfaces, trained on a public laparoscopic dataset and tested on a CT-referenced benchmark and on clinical laryngeal recordings."
+        ],
+        sections: [
+          { title: "Approach", items: [
+            "Camera calibration to obtain the intrinsic and extrinsic parameters of the stereo endoscope.",
+            "Image rectification, so that corresponding points in the left and right images lie on the same row.",
+            "Disparity estimation with StereoBase from the OpenStereo benchmark (group-wise correlation volume).",
+            "Conversion of disparity to depth with depth = f × B / d (f: focal length, B: baseline between the two cameras, d: disparity), followed by 3D surface reconstruction."
+          ]},
+          { title: "Data", items: [
+            "Training: Hamlyn rectified laparoscopic dataset (Imperial College London), stereo pairs recorded during da Vinci partial nephrectomy, with reference depth generated by LIBELAS stereo matching (stereo baseline 5.29 mm).",
+            "Testing: SERV-CT (UCL WEISS, 2020), 16 stereo endoscopic image pairs with reference depth maps derived from cone-beam CT.",
+            "Testing: private stereo endoscopic laryngeal recordings from Sacramento Medical Center, California, USA."
+          ]},
+          { title: "Findings", items: [
+            "Calibration and rectification improved the quality of the 3D reconstructions.",
+            "StereoBase gave consistent results on the Hamlyn and SERV-CT test sets and was selected as the model of choice.",
+            "Next steps: post-processing to fill small holes in the reconstructed surfaces, and calibration with other endoscopes to improve disparity estimates."
+          ]}
+        ],
+        references: [
+          { label: "OpenStereo benchmark (arXiv 2023)", url: "https://arxiv.org/abs/2312.00343" },
+          { label: "SERV-CT dataset (Medical Image Analysis 2022)", url: "https://doi.org/10.1016/j.media.2021.102302" }
+        ]
+      },
+      links: []
+    },
+    {
+      title: "SegMENT-Plus: real-time laryngeal cancer segmentation",
+      slug: "segment-plus",
+      where: "Italian Institute of Technology, Genoa", when: "2022 – 2024",
+      tags: ["Endoscopy", "Segmentation", "Real-time", "Clinical testing"],
+      summary: "Deep learning model that delineates the superficial extent of laryngeal squamous cell carcinoma in white-light and narrow-band imaging. Validated across three hospitals in Italy and South Korea, it matched the accuracy of two otolaryngology residents and was later tested on oral cancer under a controlled protocol at IRCCS Ospedale Policlinico San Martino within the Horizon Europe AIRCARE project.",
+      cover: "assets/segment-plus/segment-cover.jpg",
+      metrics: ["766 patients", "Dice 81–85%", "25.6 frames/s", "Equal to ENT residents"],
+      media: [
+        { type: "image", src: "assets/segment-plus/segment-cover.jpg", caption: "Tumour boundaries drawn by SegMENT-Plus (green) compared with the ground truth and two otolaryngology residents" },
+        { type: "image", src: "assets/segment-plus/segment-slide-1.jpg", wide: true, caption: "Study design: internal cohort (University of Genoa, 557 patients, 3,933 images, patient-wise split), external cohorts (Brescia and Yonsei) and real-time testing on five videos, with and without test-time augmentation" },
+        { type: "image", src: "assets/segment-plus/segment-slide-2.jpg", wide: true, caption: "SegMENT-Plus architecture: EfficientNetB5 encoder, decoder with skip connections, and the m-ASPP block with channel attention, spatial attention and squeeze-and-excitation" },
+        { type: "image", src: "assets/segment-plus/segment-slide-3.jpg", wide: true, caption: "Ablation study: attention maps of m-ASPP without SE and CBAM, with SE only, and with both; the full block focuses best on the tumour" },
+        { type: "image", src: "assets/segment-plus/segment-slide-4.jpg", wide: true, caption: "Comparison with clinicians on San Martino cases: ground truth, senior and junior otolaryngology residents (top) and SegMENT-Plus (bottom); in (a3, b3) the model, like the ground truth, correctly leaves a non-tumour region unmarked" },
+        { type: "image", src: "assets/segment-plus/segment-slide-5.jpg", wide: true, caption: "Results: Dice scores on the three test cohorts (medians 0.83 Genoa, 0.81 Brescia, 0.81 Yonsei) and score distributions of SegMENT-Plus and the two residents" }
+      ],
+      details: {
+        overview: [
+          "The superficial extent of laryngeal squamous cell carcinoma guides biopsy, treatment planning and surgical resection margins, but its boundaries are hard to judge in endoscopy and the judgement depends on the examiner's experience.",
+          "SegMENT-Plus automatically delineates laryngeal cancer in white-light (WL) and narrow-band imaging (NBI) endoscopic images and video in real time. It was validated on internal and external cohorts, compared with otolaryngology residents, and taken into clinical testing."
+        ],
+        sections: [
+          { title: "Approach", items: [
+            "Encoder-decoder segmentation network with an EfficientNetB5 encoder and skip connections.",
+            "A modified atrous spatial pyramid pooling block (m-ASPP) that adds channel and spatial attention (CBAM) and squeeze-and-excitation to capture tumours of different sizes; an ablation study showed that both attention components improve focus on the tumour.",
+            "Test-time augmentation: predictions on the frame rotated by 0°, 90°, 180° and 270° are averaged."
+          ]},
+          { title: "Data", items: [
+            "Internal cohort: University of Genoa, 557 patients and 3,933 WL and NBI images, split by patient into training (414 patients, 3,146 images), validation (72; 393) and test (71; 394) sets.",
+            "External cohorts: University of Brescia (146 patients, 200 images) and Yonsei University, South Korea (63 patients, 156 images).",
+            "Five unedited videolaryngoscopies for real-time testing."
+          ]},
+          { title: "Results", items: [
+            "Median Dice similarity coefficient of 0.83 and IoU of 0.83 on the internal test set, with 0.97 pixel accuracy; Dice of 81–85% across the three hospitals, with no significant difference between cohorts or between WL and NBI images.",
+            "Real-time inference at 25.6 frames per second on endoscopy video.",
+            "No significant difference from a senior and a junior otolaryngology resident in Dice or IoU."
+          ]},
+          { title: "Clinical testing", items: [
+            "SegMENT-Plus was tested on oral squamous cell carcinoma under a controlled protocol at the ENT department of IRCCS Ospedale Policlinico San Martino, Genoa, within the Horizon Europe AIRCARE project."
+          ]}
+        ],
+        references: [
+          { label: "AIRCARE project (Horizon Europe)", url: "https://aircareproject.eu/" },
+          { label: "AIRCARE in Repubblica Salute", url: "https://aircareproject.eu/aircare-featured-in-repubblica-salute" },
+          { label: "AIRCARE on Leonardo", url: "https://aircareproject.eu/aircare-featured-on-leonardo" },
+          { label: "AIRCARE in the news, Liguria", url: "https://aircareproject.eu/aircare-in-the-news-liguria-italy" },
+          { label: "AIRCARE: CARDINE ethical approval", url: "https://aircareproject.eu/cardine-ethical-approval" }
+        ]
+      },
+      links: [
+        { label: "Biomedical Signal Processing and Control 2024 (first author)", url: "https://doi.org/10.1016/j.bspc.2023.105666" },
+        { label: "The Laryngoscope 2024 (co-first author, open access)", url: "https://doi.org/10.1002/lary.31255" }
+      ]
+    },
+    {
+      title: "Real-time laryngeal cancer detection with YOLO",
+      slug: "yolo-laryngeal-cancer",
+      where: "Italian Institute of Technology, Genoa", when: "2021 – 2022",
+      tags: ["Endoscopy", "Detection", "Real-time"],
+      summary: "Deep learning model that detects laryngeal squamous cell carcinoma in white-light and narrow-band imaging videolaryngoscopy in real time. An ensemble of YOLOv5 models processes each video frame in 0.026 s and was tested on six unedited clinical examinations.",
+      cover: "assets/yolo-detection/yolo-cover.jpg",
+      metrics: ["219 patients", "624 cancer frames (WL + NBI)", "0.026 s per frame", "mAP@0.5: 0.63"],
+      media: [
+        { type: "video", src: "assets/yolo-detection/yolo-detection.mp4", poster: "assets/yolo-detection/yolo-detection-poster.jpg", loop: true, caption: "YOLO ensemble applied to a full in-office videolaryngoscopy, in white light and narrow-band imaging (patient information blurred)" }
+      ],
+      details: {
+        overview: [
+          "Early detection of laryngeal squamous cell carcinoma (LSCC) is essential to improve survival and reduce the burden of treatment, but its appearance in white-light (WL) endoscopy can be nonspecific. Narrow-band imaging (NBI) shows the superficial vascular changes of cancer more clearly, yet its interpretation requires experience that is not available in every centre.",
+          "This study assessed whether YOLO convolutional neural networks can detect LSCC in real time in both WL and NBI videolaryngoscopy, as a computer-aided detection tool for clinicians."
+        ],
+        sections: [
+          { title: "Approach", items: [
+            "Compared YOLOv5 models of different sizes (s, m, l, x, s6, m6), with and without test-time augmentation (TTA).",
+            "Image enhancement with contrast limited adaptive histogram equalization (CLAHE) and extensive data augmentation (colour, noise, rotation, scaling, cropping, flipping, mosaic).",
+            "The best model was an ensemble of YOLOv5s and YOLOv5m with TTA."
+          ]},
+          { title: "Data", items: [
+            "Retrospective videos from 219 patients: in-office transnasal videolaryngoscopies and intraoperative rigid endoscopies.",
+            "624 LSCC frames annotated for training and testing: 318 in WL and 306 in NBI.",
+            "Random split into training (82.6%), validation (8.2%) and test (9.2%) sets; real-time testing on six unedited preoperative videolaryngoscopies."
+          ]},
+          { title: "Results", items: [
+            "The ensemble reached a precision of 0.66, recall of 0.62 and mAP@0.5 of 0.63, in line with other state-of-the-art detection models.",
+            "Average computation time of 0.026 s per frame, fast enough for real-time use during examination."
+          ]},
+          { title: "Demo case", items: [
+            "In-office videolaryngoscopy of a patient with squamous cell carcinoma of the right vocal fold. The examination starts in white light; after switching to NBI, superficial vascular abnormalities suspicious for malignancy become visible. The model was applied to the whole video."
+          ]}
+        ],
+        references: []
+      },
+      links: [{ label: "The Laryngoscope 2022 (first author, open access)", url: "https://doi.org/10.1002/lary.29960" }]
+    },
+    {
+      title: "Informative-frame selection in laryngeal endoscopy",
+      slug: "informative-frames",
+      where: "Italian Institute of Technology, Genoa", when: "2023 – 2024",
+      tags: ["Endoscopy", "Classification", "Real-time", "Explainable AI"],
+      summary: "Deep learning model that tells, in real time, whether a laryngoscopy frame is informative or spoiled by blur, saliva, reflections or underexposure. It gives the otolaryngologist visual feedback during the examination and selects the frames worth storing, reviewing or passing to detection models.",
+      cover: "assets/informative-frames/informative-cover.jpg",
+      metrics: ["5,793 frames, 2 centres", "F1 0.96 internal, 0.93 external", "< 0.02 s per frame", "WL + NBI"],
+      media: [
+        { type: "image", src: "assets/informative-frames/informative-examples.jpg", caption: "Test frames (left), prediction shown as a green (informative) or red (uninformative) border (centre) and Grad-CAM heatmap of the regions used by the model (right). Figure: Baldini et al., Eur Arch Otorhinolaryngol 2024 (CC BY 4.0)" },
+        { type: "image", src: "assets/informative-frames/informative-cover.jpg", wide: true, caption: "Concept: frames from the laryngoscopy video are classified as they are recorded, giving a quality score and the share of informative, blurred, underexposed and saliva or reflection frames" },
+        { type: "image", src: "assets/informative-frames/informative-video-vil.jpg", wide: true, caption: "Informativeness score over time in four unedited test videos, with the Video Informativeness Level (VIL) of each video. Figure: Baldini et al., Eur Arch Otorhinolaryngol 2024 (CC BY 4.0)" },
+        { type: "image", src: "assets/informative-frames/informative-roc.jpg", caption: "ROC curves of ResNet-50 on the internal (AUC 0.956) and external (AUC 0.931) test sets. Figure: Baldini et al., Eur Arch Otorhinolaryngol 2024 (CC BY 4.0)" }
+      ],
+      details: {
+        overview: [
+          "During laryngoscopy, many frames are blurred, underexposed or covered by saliva and reflections. A clear view of the larynx is not always obtained, and poor views increase the risk of missed or misjudged lesions; reviewing long videos also takes time.",
+          "This work developed a deep learning model that classifies laryngoscopy frames as informative or uninformative in white-light (WL) and narrow-band imaging (NBI), fast enough to give the otolaryngologist feedback during the examination and to pre-select frames for storage, review and other AI models."
+        ],
+        sections: [
+          { title: "Data", items: [
+            "Internal dataset of 5,147 frames: the public NBI-InfFrames dataset (720 NBI frames, 18 patients) and a new WL and NBI collection from San Martino Hospital, Genoa, covering carcinoma, benign lesions and healthy larynges.",
+            "Patient-wise split into 3,126 training, 1,317 validation and 704 test frames.",
+            "External test set of 646 WL and NBI frames from Hospital Clínic, Barcelona, collected and labelled independently.",
+            "Frames were labelled by junior otolaryngologists and reviewed by a senior laryngologist at each centre."
+          ]},
+          { title: "Approach", items: [
+            "Compared a shallow CNN (under 0.3 million parameters), MobileNetv2 and ResNet-50.",
+            "Self-supervised pretext pre-training: the networks first learned to predict the rotation (0°, 90°, 180°, 270°) of image patches, then were fine-tuned for informative-frame classification; this improved the ResNet-50 F1-score by one point over ImageNet weights.",
+            "Grad-CAM heatmaps show which image regions drive each decision.",
+            "The ResNet-50 model was exported to ONNX for real-time use, and each frame's class is shown as a green or red border around the video."
+          ]},
+          { title: "Results", items: [
+            "Internal test set: precision 0.95, recall 0.97 and F1-score 0.96 (673 of 704 frames correct).",
+            "External test set: precision 0.97, recall 0.89 and F1-score 0.93; AUC 0.956 internal against 0.931 external, with no significant difference (p = 0.06).",
+            "Inference in under 0.020 s per frame on an NVIDIA RTX A6000 GPU.",
+            "On four unedited videos, the Video Informativeness Level ranged from 8% to 60%, showing how much of each recording is worth storing and reviewing."
+          ]},
+          { title: "My role", items: [
+            "Co-author: study design, data analysis and interpretation."
+          ]}
+        ],
+        references: [
+          { label: "NBI-InfFrames dataset (Moccia et al., 2018)", url: "https://doi.org/10.1016/j.cmpb.2018.01.030" }
+        ]
+      },
+      links: [{ label: "European Archives of Oto-Rhino-Laryngology 2024 (open access)", url: "https://doi.org/10.1007/s00405-024-08676-z" }]
+    },
+    {
+      title: "SRE-YOLO: super-resolution enhanced real-time detection of laryngeal lesions",
+      slug: "sre-yolo",
+      where: "Italian Institute of Technology, Genoa", when: "2023 – 2024",
+      tags: ["Endoscopy", "Detection", "Real-time", "Super-resolution"],
+      summary: "Real-time detection of benign and malignant laryngeal lesions in white-light and narrow-band imaging endoscopy. A super-resolution branch, used only during training, teaches a lightweight YOLOv8-nano detector to find small lesions, so accuracy improves while the speed of the base model is kept.",
+      metrics: ["AP@0.5: 0.82 (baseline 0.77)", "58.8 frames/s", "Small lesions: 0.80 vs 0.66", "3 centres, WL + NBI"],
+      media: [
+        { type: "video", src: "assets/sr-yolo/sre-yolo-demo.mp4", poster: "assets/sr-yolo/sre-yolo-thumb.jpg", caption: "Real-time demo on a laryngoscopy recording (patient information blurred)" },
+        { type: "video", src: "assets/sr-yolo/sre-yolo-loop.mp4", poster: "assets/sr-yolo/sre-yolo-loop-poster.jpg", loop: true, wide: true, caption: "Lesion detection during the examination (excerpt from the demo)" },
+        { type: "image", src: "assets/sr-yolo/sre-yolo-qualitative.jpg", wide: true, caption: "Ground truth, YOLOv8n baseline and SRE-YOLO on test frames: SRE-YOLO detects small lesions with higher confidence. Figure: Baldini et al., CMPB 2025 (CC BY 4.0)" },
+        { type: "image", src: "assets/sr-yolo/sre-yolo-architecture.jpg", wide: true, caption: "SRE-YOLO architecture: YOLOv8n backbone, neck and detection head, with the super-resolution branch used only during training. Figure: Baldini et al., CMPB 2025 (CC BY 4.0)" },
+        { type: "image", src: "assets/sr-yolo/sre-yolo-speed-accuracy.jpg", caption: "Accuracy (AP@IoU 0.5) against speed (frames per second): SRE-YOLO is more accurate at the same speed as YOLOv8n. Figure: Baldini et al., CMPB 2025 (CC BY 4.0)" }
+      ],
+      details: {
+        overview: [
+          "Laryngeal cancer accounts for about one third of head and neck cancers, and finding lesions early is key to survival. During endoscopy, small lesions are easy to miss and their interpretation depends on the examiner's experience, especially in narrow-band imaging (NBI).",
+          "SRE-YOLO is a detector designed to support less-experienced clinicians in real time. It adds a super-resolution branch to the YOLOv8-nano detector during training to improve the detection of small lesions in white-light (WL) and NBI frames. The branch is removed at inference, so the model keeps the speed and low computational cost of YOLOv8-nano."
+        ],
+        sections: [
+          { title: "Approach", items: [
+            "Baseline: YOLOv8-nano (backbone, PANet-style neck, detection head at three scales), pre-trained on COCO; chosen for the best balance of accuracy and speed among YOLOv5 and YOLOv8 variants.",
+            "Super-resolution branch: features from the 4th and 8th backbone layers are combined and decoded by an EDSR-style decoder into a 2× higher-resolution frame (1280 × 1280 from a 640 × 640 input), trained with an L1 loss alongside the detection losses.",
+            "At inference the branch is discarded, so the detector runs at the same 58.8 frames/s and 8.2 GFLOPs as YOLOv8-nano."
+          ]},
+          { title: "Data", items: [
+            "Three centres: San Martino Hospital, Genoa (2,037 WL and NBI frames, flexible and rigid endoscopes), the public Laryngoscope8 dataset (1,700 frames) and a clinic in Lucknow, India (155 frames).",
+            "Lesions included squamous cell carcinoma and benign conditions (cysts, granuloma, leukoplakia, papilloma, polyps, nodules, Reinke's edema), annotated with bounding boxes by five laryngologists.",
+            "Patient-level split into training, validation and test sets, plus an external test set of 149 frames from 73 new patients."
+          ]},
+          { title: "Results", items: [
+            "Average precision (AP@IoU 0.5) of 0.82 against 0.77 for the YOLOv8-nano baseline, at the same speed.",
+            "On the external test set, AP for small lesions rose from 0.66 to 0.80.",
+            "Across three random data splits, mean AP was 0.82 against 0.79 for the baseline, and 0.86 against 0.80 on the external set."
+          ]},
+          { title: "Real-time demo", items: [
+            "The video shows a desktop application running on a laryngoscopy recording: frames are flagged as informative (green border) or uninformative (red border), and lesions are boxed in real time. Patient information on screen has been blurred."
+          ]}
+        ],
+        references: [
+          { label: "YOLOv8 (Ultralytics)", url: "https://github.com/ultralytics/ultralytics" },
+          { label: "Laryngoscope8 dataset", url: "https://github.com/greenyin/Laryngoscope8" }
+        ]
+      },
+      links: [{ label: "Computer Methods and Programs in Biomedicine 2025 (open access)", url: "https://doi.org/10.1016/j.cmpb.2024.108539" }]
+    }
+  ],
+
+  publications: [
+    { year: 2026, title: "Vision-language models in digital pathology: a systematic review of their applications and limitations", authors: "Shin S†, Azam MA†, Doukas M, van Deurzen CH, van Leenders GJ, Stubbs AP, von der Thüsen JH, Akram F", venue: "iScience", url: "https://doi.org/10.1016/j.isci.2026.118420" },
+    { year: 2026, title: "Real-time quality assessment of donor kidneys during normothermic machine perfusion using perfusate and urinary biomarkers", authors: "Slagter JS, Papamanoli A, Akram F, Azam MA, et al.", venue: "Transplantation Direct", url: "https://doi.org/10.1097/TXD.0000000000002010" },
+    { year: 2025, title: "Improving real-time detection of laryngeal lesions in endoscopic images using a decoupled super-resolution enhanced YOLO", authors: "Baldini C, Azam MA, Mattos LS", venue: "Computer Methods and Programs in Biomedicine", url: "https://doi.org/10.1016/j.cmpb.2024.108539" },
+    { year: 2024, title: "Real-time laryngeal cancer boundaries delineation on white light and narrow-band imaging laryngoscopy with deep learning", authors: "Sampieri C†, Azam MA†, Ioppi A†, et al.", venue: "The Laryngoscope", url: "https://doi.org/10.1002/lary.31255" },
+    { year: 2024, title: "Automatic delineation of laryngeal squamous cell carcinoma during endoscopy", authors: "Azam MA, Sampieri C, et al.", venue: "Biomedical Signal Processing and Control", url: "https://doi.org/10.1016/j.bspc.2023.105666" },
+    { year: 2024, title: "An automated approach for real-time informative frames classification in laryngeal endoscopy using deep learning", authors: "Baldini C, Azam MA, Sampieri C, et al.", venue: "European Archives of Oto-Rhino-Laryngology", url: "https://doi.org/10.1007/s00405-024-08676-z" },
+    { year: 2024, title: "Auto-CALM: autonomous computer-assisted laser microsurgery", authors: "Li S, Gunalan A, Azam MA, et al.", venue: "IEEE Transactions on Medical Robotics and Bionics", url: "https://doi.org/10.1109/TMRB.2024.3468385" },
+    { year: 2022, title: "Videomics of the upper aero-digestive tract cancer: deep learning applied to white light and narrow band imaging for automatic segmentation of endoscopic images", authors: "Azam MA, Sampieri C, et al.", venue: "Frontiers in Oncology", url: "https://doi.org/10.3389/fonc.2022.900451" },
+    { year: 2022, title: "Deep learning applied to white light and narrow band imaging videolaryngoscopy: toward real-time laryngeal cancer detection", authors: "Azam MA, Sampieri C, et al.", venue: "The Laryngoscope", url: "https://doi.org/10.1002/lary.29960" },
+    { year: 2022, title: "A review on multimodal medical image fusion: compendious analysis of medical modalities, multimodal databases, fusion techniques and quality metrics", authors: "Azam MA, Khan KB, et al.", venue: "Computers in Biology and Medicine", url: "https://doi.org/10.1016/j.compbiomed.2022.105253" }
+  ],
+
+  experience: [
+    { when: "Jun 2025 – present", what: "Postdoctoral Researcher, Medical AI", where: "Erasmus MC, Rotterdam, the Netherlands", desc: "PerfuseAI for donor kidney assessment; spatial transcriptomics and computational pathology." },
+    { when: "Sep 2024 – Apr 2025", what: "Postdoctoral Researcher", where: "University of California, Davis, USA", desc: "Fluorescence lifetime imaging and stereo 3D reconstruction for head and neck surgery." },
+    { when: "Apr 2024 – Aug 2024", what: "Postdoctoral Researcher", where: "Italian Institute of Technology, Genoa, Italy", desc: "Laryngeal lesion detection and informative-frame selection." },
+    { when: "Nov 2020 – Feb 2024", what: "PhD in Bioengineering", where: "University of Genoa and Italian Institute of Technology, Italy", desc: "Deep learning for upper aero-digestive tract cancer diagnosis." },
+    { when: "Nov 2018 – Jan 2021", what: "Lecturer", where: "NCBA&E, Bahawalpur, Pakistan", desc: "Digital image processing, artificial intelligence and computer vision." }
+  ],
+
+  // AIRCARE project in the media (shown in the "News" section)
+  newsIntro: "Models from my PhD on laryngeal cancer (SegMENT-Plus segmentation, real-time cancer detection and informative-frame classification) contribute to the AI diagnosis tools of AIRCARE, a Horizon Europe project coordinated by the Italian Institute of Technology. The project in the media:",
+  news: [
+    { text: "AIRCARE featured in Repubblica Salute", url: "https://aircareproject.eu/aircare-featured-in-repubblica-salute" },
+    { text: "AIRCARE featured on Leonardo", url: "https://aircareproject.eu/aircare-featured-on-leonardo" },
+    { text: "AIRCARE in the news, Liguria, Italy", url: "https://aircareproject.eu/aircare-in-the-news-liguria-italy" },
+    { text: "AIRCARE: CARDINE ethical approval", url: "https://aircareproject.eu/cardine-ethical-approval" }
+  ],
+
+  awards: [
+    { when: "2024", text: "One of three winning articles, Tumori Journal call \"Advancing and Innovating in Cancer Care\"", url: "https://tumorijournal.org/virtual-collection-advancing-and-innovating-in-cancer-care/" },
+    { when: "2022", text: "First Prize, 108th National Congress of the Italian Society of Otolaryngology (SIO), Rome" },
+    { when: "2022", text: "Top-3 group project, UCL Medical Image Computing Summer School, London" },
+    { when: "2020", text: "Outstanding Reviewer, IEEE INMIC 2020" }
+  ],
+  talks: [
+    { when: "2023", text: "Invited keynote, \"Videomics of the Upper Aero-Digestive Tract\", ISEM Congress, Genoa", url: "https://omceoge.it/home8/media/com_eventbooking/PROGRAMMA%20CONGRESSO%20ISEM_WEB.pdf" },
+    { when: "2023", text: "Talk, IIT Genoa – IIT Kanpur Symposium on Healthcare Robotics and Technologies" },
+    { when: "2022", text: "Poster, Hamlyn Symposium on Medical Robotics, London" }
+  ],
+  skills: [
+    { title: "Machine learning", text: "PyTorch, TensorFlow/Keras, scikit-learn, CUDA; detection, segmentation, classification, super-resolution, foundation models, multimodal fusion" },
+    { title: "Image analysis", text: "Radiomics (GLCM, LBP, shape), OpenCV, scikit-image, registration and fusion, camera calibration, stereo 3D reconstruction" },
+    { title: "Deployment", text: "Streamlit applications, command-line batch tools, reproducible environments, validation against reference outputs" },
+    { title: "Medical imaging", text: "Endoscopy (white light, NBI), laser speckle imaging, fluorescence lifetime imaging, CT, MRI" },
+    { title: "Computational pathology", text: "Whole-slide images, Phikon-v2, OpenSlide, Visium / Visium HD, Scanpy, Squidpy, SpatialData" },
+    { title: "Data science", text: "NumPy, pandas, statistics, cross-validation and external validation, Matplotlib, Jupyter" }
+  ]
+};
+</script>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">M. Adeel Azam</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li class="hide-sm"><a href="#news">News</a></li>
+      <li class="hide-sm"><a href="#experience">Experience</a></li>
+      <li class="hide-sm"><a href="#awards">Awards</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="main">
+<div id="home">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div id="avatar"></div>
+      <div>
+        <h1 id="name"></h1>
+        <p class="role" id="role"></p>
+        <p class="lead" id="intro"></p>
+        <div class="btns" id="btns"></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap"><div class="stats" id="stats"></div></div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <p class="sub">From raw clinical data to validated models and working tools. Click a project to open its page with figures, videos and details.</p>
+      <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <div class="wrap">
+      <h2>Selected publications</h2>
+      <p class="sub">† equal contribution. Full list on <a id="scholar-link" href="#">Google Scholar</a>.</p>
+      <ol class="pubs" id="pubs"></ol>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <h2>News</h2>
+      <p class="sub" id="news-intro"></p>
+      <ul class="list news-list" id="news-list"></ul>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap two">
+      <div>
+        <h2>Experience</h2>
+        <p class="sub">Netherlands, USA, Italy and Pakistan.</p>
+        <div class="tl" id="tl"></div>
+      </div>
+      <div>
+        <h2>Skills</h2>
+        <p class="sub">Tools I use day to day.</p>
+        <div class="skills" id="skills" style="grid-template-columns:1fr"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="awards">
+    <div class="wrap two">
+      <div><h2>Awards</h2><ul class="list" id="awards-list" style="margin-top:20px"></ul></div>
+      <div><h2>Talks</h2><ul class="list" id="talks-list" style="margin-top:20px"></ul></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="sub">Open to permanent positions in industry and to academic posts (assistant professor, lecturer, junior group leader) in the Netherlands, Germany, the UK and Canada.</p>
+      <div class="btns" id="contact-btns"></div>
+    </div>
+  </section>
+</div>
+  <section id="project-page" hidden></section>
+</main>
+
+<footer><div class="wrap"><span id="foot-name"></span><span>Last updated <span id="updated"></span></span></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Media viewer">
+  <div class="lb-inner">
+    <div class="lb-stage" id="lb-stage"></div>
+    <div class="lb-bar">
+      <span id="lb-cap"></span>
+      <span style="display:flex;gap:8px">
+        <button id="lb-prev" aria-label="Previous">‹ Prev</button>
+        <button id="lb-next" aria-label="Next">Next ›</button>
+        <button id="lb-close" aria-label="Close">Close ✕</button>
+      </span>
+    </div>
+  </div>
+</div>
+
+<script>
+function hideMedia(el){ const box=el.closest('figure,.pp-hero'); if(box) box.style.display='none'; const g=el.closest('.gal-wrap'); if(g && ![...g.querySelectorAll('figure')].some(x=>x.style.display!=='none')) g.style.display='none'; }
+(function(){
+  const S = SITE, $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const ICON = {
+    cv:'<svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 3.5V8h4.5zM8 12h8v1.5H8zm0 3h8v1.5H8z"/></svg>',
+    email:'<svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zm9 7L4.5 6.8V7l7.5 5.6L19.5 7v-.2z"/></svg>',
+    scholar:'<svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2V17l7 4 7-4v-3.8L12 17z"/></svg>',
+    linkedin:'<svg viewBox="0 0 24 24"><path d="M4 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM2.5 8.5h3V21h-3zM9 8.5h2.9v1.7c.4-.8 1.5-1.9 3.4-1.9 3.4 0 4.2 2.2 4.2 5.2V21h-3v-6.6c0-1.6 0-3.5-2.1-3.5s-2.4 1.7-2.4 3.4V21H9z"/></svg>',
+    github:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>'
+  };
+  const btn = (k, label, href, primary) => href ? `<a class="btn${primary?' primary':''}" href="${esc(href)}" ${href.startsWith('http')?'target="_blank" rel="noopener"':''}>${ICON[k]||''}${label}</a>` : '';
+  const L = S.links;
+
+  document.title = S.name + ' | Medical AI Scientist';
+  $('name').textContent = S.name; $('role').textContent = S.role; $('intro').textContent = S.intro;
+  $('foot-name').textContent = '© ' + new Date().getFullYear() + ' ' + S.name;
+  $('updated').textContent = new Date(document.lastModified).toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+  $('scholar-link').href = L.scholar;
+
+  // avatar with initials fallback
+  const parts = S.name.replace(/,.*$/,'').trim().split(/\s+/);
+  const initials = (parts[0][0] + parts[parts.length-1][0]).toUpperCase();
+  $('avatar').innerHTML = `<img class="avatar" src="${esc(S.photo)}" alt="Portrait of ${esc(S.name)}" onerror="this.outerHTML='<div class=&quot;avatar avatar-fallback&quot;>${initials}</div>'">`;
+
+  const allBtns = [btn('cv','CV',L.cv,true), btn('scholar','Google Scholar',L.scholar), btn('linkedin','LinkedIn',L.linkedin), btn('github','GitHub',L.github), btn('email','Email','mailto:'+L.email)].join('');
+  $('btns').innerHTML = allBtns;
+  $('contact-btns').innerHTML = [btn('email',L.email,'mailto:'+L.email,true), btn('linkedin','LinkedIn',L.linkedin), btn('scholar','Google Scholar',L.scholar), btn('github','GitHub',L.github), btn('cv','Download CV',L.cv)].join('');
+
+  $('stats').innerHTML = S.highlights.map(h=>`<div class="stat"><b>${esc(h.value)}</b><span>${esc(h.label)}</span></div>`).join('');
+
+  // give every project a page address (slug)
+  const slugify = t => t.split(':')[0].toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  S.projects.forEach(p => { if (!p.slug) p.slug = slugify(p.title); });
+  const href = p => '#/project/' + p.slug;
+
+  // project filters
+  const tags = ['All', ...(S.filters || [...new Set(S.projects.flatMap(p=>p.tags))])];
+  let active = 'All';
+  $('filters').innerHTML = tags.map(t=>`<button class="chip" aria-pressed="${t==='All'}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+  $('filters').addEventListener('click', e=>{
+    const b = e.target.closest('.chip'); if(!b) return;
+    active = b.dataset.t;
+    [...$('filters').children].forEach(c=>c.setAttribute('aria-pressed', c===b));
+    renderProjects();
+  });
+
+  const placeholder = (p, m) => `<div class="ph"><strong>${esc(p.title.split(':')[0])}</strong><small>${m && m.type!=='image' ? 'Video coming soon' : 'Figure coming soon'}</small></div>`;
+  function cover(p, i){
+    const m = p.media && p.media[0];
+    if (p.coverVideo) return `<div class="media" data-i="${i}" tabindex="0" role="button" aria-label="Open project page: ${esc(p.title)}" style="background:#fafcfc"><video src="${esc(p.coverVideo)}" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:contain"></video></div>`;
+    if (p.cover) return `<div class="media" data-i="${i}" tabindex="0" role="button" aria-label="Open project page: ${esc(p.title)}"><img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy" style="object-fit:${p.coverFit||'contain'};background:transparent"></div>`;
+    const hasVideo = (p.media||[]).some(x=>x.type!=='image');
+    let inner = placeholder(p, m);
+    const img = m && (m.type==='image' ? m.src : m.poster || (m.type==='youtube' ? `https://img.youtube.com/vi/${m.id}/hqdefault.jpg` : ''));
+    const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (m && m.type==='video' && m.loop && !still) inner = `<video src="${esc(m.src)}" ${m.poster?`poster="${esc(m.poster)}"`:''} autoplay muted loop playsinline style="width:100%;height:100%;object-fit:contain;background:#fff" aria-label="${esc(m.caption||p.title)}"></video>`;
+    else if (img) inner = `<img src="${esc(img)}" alt="${esc(m.caption||p.title)}" loading="lazy"${m.fit==='contain'?' style="object-fit:contain;background:#fff;padding:8px"':''} onerror="this.outerHTML=this.parentNode.dataset.ph">` ;
+    return `<div class="media" data-i="${i}" data-ph="${esc(placeholder(p,m))}" tabindex="0" role="button" aria-label="Open project page: ${esc(p.title)}">${inner}
+      ${hasVideo && !(m && m.loop)?'<span class="play">▶ Video</span>':''}${(p.media||[]).length>1?`<span class="count">${p.media.length} items</span>`:''}</div>`;
+  }
+  function renderProjects(){
+    $('grid').innerHTML = S.projects.map((p,i)=>{
+      if (active!=='All' && !p.tags.includes(active)) return '';
+      return `<article class="card${p.featured && active==='All'?' featured':''}">
+        ${cover(p,i)}
+        <div class="body">
+          <div class="meta">${esc(p.where)} · ${esc(p.when)}</div>
+          <h3><a href="${href(p)}">${esc(p.title)}</a></h3>
+          <p>${esc(p.summary)}</p>
+          ${p.metrics.length?`<div class="metrics">${p.metrics.map(m=>`<span class="metric">${esc(m)}</span>`).join('')}</div>`:''}
+          <div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+          <div class="links"><a class="more" href="${href(p)}">View project →</a>${p.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>
+        </div></article>`;
+    }).join('');
+  }
+  renderProjects();
+
+  // publications
+  $('pubs').innerHTML = S.publications.map(p=>`<li class="pub"><span class="yr">${p.year}</span><div>
+    <div class="t"><a href="${esc(p.url)}" target="_blank" rel="noopener" style="color:inherit">${esc(p.title)}</a></div>
+    <div class="a">${esc(p.authors).replace(/Azam MA(†?)/,'<span class="me">Azam MA$1</span>')}</div>
+    <div class="v"><i>${esc(p.venue)}</i> · <a href="${esc(p.url)}" target="_blank" rel="noopener">DOI ↗</a></div></div></li>`).join('');
+
+  $('tl').innerHTML = S.experience.map(e=>`<div class="tl-item"><div class="when">${esc(e.when)}</div><div class="what">${esc(e.what)}</div><div class="where">${esc(e.where)}</div><div class="desc">${esc(e.desc)}</div></div>`).join('');
+  $('skills').innerHTML = S.skills.map(s=>`<div class="skill"><h4>${esc(s.title)}</h4><p>${esc(s.text)}</p></div>`).join('');
+  const li = x => `<li><span class="d">${esc(x.when)}</span>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.text)} ↗</a>`:esc(x.text)}</li>`;
+  $('news-intro').textContent = S.newsIntro || '';
+  $('news-list').innerHTML = (S.news||[]).map(n=>`<li><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.text)} ↗</a></li>`).join('');
+  if (!(S.news||[]).length) $('news').hidden = true;
+  $('awards-list').innerHTML = S.awards.map(li).join('');
+  $('talks-list').innerHTML = S.talks.map(li).join('');
+
+  // lightbox
+  let cur = null, idx = 0;
+  const lb = $('lb'), stage = $('lb-stage');
+  function show(){
+    const m = cur.media[idx]; let html;
+    if (m.type==='image') html = `<img src="${esc(m.src)}" alt="${esc(m.caption||'')}" onerror="this.outerHTML='<div class=&quot;ph&quot; style=&quot;position:relative;min-height:300px;width:100%&quot;><strong>File not added yet</strong><small>${esc(m.src)}</small></div>'">`;
+    else if (m.type==='video') html = `<video src="${esc(m.src)}" ${m.poster?`poster="${esc(m.poster)}"`:''} controls autoplay playsinline ${m.loop?'loop muted':''} onerror="this.outerHTML='<div class=&quot;ph&quot; style=&quot;position:relative;min-height:300px;width:100%&quot;><strong>Video not added yet</strong><small>${esc(m.src)}</small></div>'"></video>`;
+    else html = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(m.id)}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${esc(m.caption||'Video')}"></iframe>`;
+    stage.innerHTML = html;
+    $('lb-cap').textContent = `${m.caption||cur.title}  (${idx+1}/${cur.media.length})`;
+    $('lb-prev').style.visibility = $('lb-next').style.visibility = cur.media.length>1 ? 'visible':'hidden';
+  }
+  function open(i, start){ cur = S.projects[i]; if(!cur.media||!cur.media.length) return; idx=start||0; lb.classList.add('open'); show(); $('lb-close').focus(); }
+  function close(){ lb.classList.remove('open'); stage.innerHTML=''; }
+  const go = i => { location.hash = href(S.projects[i]); };
+  $('grid').addEventListener('click', e=>{ const m=e.target.closest('.media'); if(m) go(+m.dataset.i); });
+  $('grid').addEventListener('keydown', e=>{ const m=e.target.closest('.media'); if(m && (e.key==='Enter'||e.key===' ')){e.preventDefault();go(+m.dataset.i);} });
+  $('lb-close').onclick = close;
+  $('lb-prev').onclick = ()=>{ idx=(idx-1+cur.media.length)%cur.media.length; show(); };
+  $('lb-next').onclick = ()=>{ idx=(idx+1)%cur.media.length; show(); };
+  lb.addEventListener('click', e=>{ if(e.target===lb) close(); });
+  document.addEventListener('keydown', e=>{ if(!lb.classList.contains('open')) return;
+    if(e.key==='Escape') close(); if(e.key==='ArrowRight') $('lb-next').click(); if(e.key==='ArrowLeft') $('lb-prev').click(); });
+
+  // ---------- project pages ----------
+  const home = $('home'), page = $('project-page');
+  function mediaTag(m, hero){
+    if (m.type==='image') return `<img src="${esc(m.src)}" alt="${esc(m.caption||'')}" loading="lazy" onerror="hideMedia(this)">`;
+    if (m.type==='youtube') return `<iframe src="https://www.youtube-nocookie.com/embed/${esc(m.id)}" style="width:100%;aspect-ratio:16/9;border:0" allowfullscreen title="${esc(m.caption||'Video')}"></iframe>`;
+    const ctl = m.loop ? 'autoplay muted loop' : 'controls';
+    return `<video src="${esc(m.src)}" ${m.poster?`poster="${esc(m.poster)}"`:''} ${ctl} playsinline preload="metadata" onerror="hideMedia(this)"></video>`;
+  }
+  function renderPage(slug){
+    const i = S.projects.findIndex(p=>p.slug===slug);
+    if (i<0) { location.hash = '#projects'; return; }
+    const p = S.projects[i], D = p.details || {}, media = p.media || [];
+    const prev = S.projects[(i-1+S.projects.length)%S.projects.length], next = S.projects[(i+1)%S.projects.length];
+    const overview = (D.overview || [p.summary]).map(t=>`<p>${esc(t)}</p>`).join('');
+    const sections = (D.sections||[]).map(sec=>`<h2>${esc(sec.title)}</h2><ul>${sec.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('');
+    const rest = media.map((m,k)=>[m,k]).slice(1);
+    const gallery = rest.length ? `<div class="gal-wrap"><h2>Figures and videos</h2><div class="gallery">${rest.map(([m,k])=>`<figure data-k="${k}"${m.wide?' class="wide"':''}>${mediaTag(m)}<figcaption>${esc(m.caption||'')}</figcaption></figure>`).join('')}</div></div>` : '';
+    const linkList = (arr)=>arr.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('');
+    page.innerHTML = `<div class="wrap">
+      <a class="back" href="#projects">← All projects</a>
+      <div class="pp-head">
+        <div class="meta">${esc(p.where)} · ${esc(p.when)}</div>
+        <h1>${esc(p.title)}</h1>
+        <div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+      </div>
+      ${media.length?`<div class="pp-hero">${mediaTag(media[0], true)}</div>`:''}
+      <div class="pp-grid">
+        <div class="pp-body"><h2>Overview</h2>${overview}${sections}${gallery}</div>
+        <aside class="pp-side">
+          ${p.metrics.length?`<div class="box"><h3>Key facts</h3><div class="metrics">${p.metrics.map(m=>`<span class="metric">${esc(m)}</span>`).join('')}</div></div>`:''}
+          ${p.links.length?`<div class="box"><h3>Publications</h3><div class="links">${linkList(p.links)}</div></div>`:''}
+          ${(D.references||[]).length?`<div class="box"><h3>Related links</h3><div class="links">${linkList(D.references)}</div></div>`:''}
+          ${p.note?`<div class="box note"><h3>Manuscript in preparation</h3>${esc(p.note)}</div>`:''}
+        </aside>
+      </div>
+      <nav class="pp-nav" aria-label="More projects"><a href="${href(prev)}">← ${esc(prev.title.split(':')[0])}</a><a href="${href(next)}">${esc(next.title.split(':')[0])} →</a></nav>
+    </div>`;
+    const heroImg = page.querySelector('.pp-hero img'); if (heroImg) { heroImg.style.cursor='zoom-in'; heroImg.addEventListener('click',()=>open(i,0)); }
+    page.querySelectorAll('.gallery figure').forEach(fg=>{ const k=+fg.dataset.k; if(media[k].type==='image') fg.querySelector('img').addEventListener('click',()=>open(i,k)); });
+    document.title = p.title.split(':')[0] + ' | ' + S.name;
+  }
+  function route(){
+    const m = location.hash.match(/^#\/project\/([\w-]+)/);
+    if (m) { home.hidden = true; page.hidden = false; renderPage(m[1]); window.scrollTo(0,0); }
+    else {
+      page.hidden = true; page.innerHTML = ''; home.hidden = false; document.title = S.name + ' | Medical AI Scientist';
+      const id = location.hash.slice(1); const el = id && document.getElementById(id);
+      if (el) el.scrollIntoView(); 
+    }
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>
